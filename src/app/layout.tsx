@@ -70,102 +70,8 @@ export default function RootLayout({
       <head>
 
 
-<script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "Dapps Solutions",
-      url: "https://www.dappssolutions.com/",
-      logo: "https://www.dappssolutions.com/images/logo.png",
-      description:
-        "Dapps Solutions is a leading Software Development and Digital Marketing Company in Dubai, UAE, offering Web Development, App Development, AI Automation, Branding, and SEO services.",
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "4879",
-      },
-      review: [
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Ahmed R." },
-          datePublished: "2025-01-12",
-          reviewBody:
-            "Dapps Solutions delivered our website on time with excellent design and performance.",
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-        },
-      ],
-      sameAs: [
-        "https://linkedin.com/company/dapps-solution",
-        "https://www.instagram.com/dapps_solutions/",
-        "https://www.facebook.com/people/Dapps-Solutions/61582658906975/",
-      ],
-    }),
-  }}
-/>
 
-<Script
-  id="meta-pixel"
-  strategy="afterInteractive"
-  dangerouslySetInnerHTML={{
-    __html: `
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1529388994822608');
-      fbq('track', 'PageView');
-    `,
-  }}
-/>
-
-
-
-      </head>
-
-
-
-
-      <body>
-        {/* Google Tag Manager */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-        >
-          {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id=GTM-NVL7HVHT'+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-NVL7HVHT');
-          `}
-        </Script>
-
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-D8KB1VRVML"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-D8KB1VRVML');
-          `}
-        </Script>
-
-
-        <script type="application/ld+json">
+ <script type="application/ld+json">
 {`
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -218,7 +124,68 @@ export default function RootLayout({
 
 
 
-<noscript>
+
+<Script
+  id="meta-pixel"
+  strategy="afterInteractive"
+  dangerouslySetInnerHTML={{
+    __html: `
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1529388994822608');
+      fbq('track', 'PageView');
+    `,
+  }}
+/>
+
+
+
+
+
+      </head>
+
+
+
+
+      <body>
+        {/* Google Tag Manager */}
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+        >
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id=GTM-NVL7HVHT'+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-NVL7HVHT');
+          `}
+        </Script>
+
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-D8KB1VRVML"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-D8KB1VRVML');
+          `}
+        </Script>
+
+
+       
+
+<noscript>-
   <img
     height="1"
     width="1"
