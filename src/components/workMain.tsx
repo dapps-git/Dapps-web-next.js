@@ -1,23 +1,17 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Image from "next/image"
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, useRef } from "react"
 import { useLanguage } from "@/contexts/LanguageContext"
-import { useRef } from "react";
-import { worksData, WorkProject, categorySections } from "@/app/works/worksData";
+import { WorkProject, categorySections } from "@/app/works/worksData";
 
 // Define project categories
 
 type Category = "all" | "website" | "app" | "branding" | "social"
 
 export default function WorkMain() {
-  const router = useRouter();
   const { language } = useLanguage();
   // State to track active category
   const [activeCategory, setActiveCategory] = useState<Category>("all")
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [hoveredProjectId, setHoveredProjectId] = useState<number | null>(null)
   // Removed local isLoading state, rely on global loading
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1)
@@ -38,7 +32,7 @@ export default function WorkMain() {
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     const categoryParam = searchParams.get('category') as Category;
-    
+
     // Check URL parameters first
     if (categoryParam) {
       setActiveCategory(categoryParam);
@@ -87,35 +81,72 @@ export default function WorkMain() {
     window.history.replaceState({ category }, '');
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    window.requestAnimationFrame(() => {
-      setMousePosition({ x, y });
-    });
-  }
 
-  const handleProjectClick = (projectTitle: string, projectCategory?: Category) => {
-    // Find the project in allProjects by title
-    const project = allProjects.find(p => p.title === projectTitle && (!projectCategory || p.category === projectCategory));
-    if (project && project.route) {
-      router.push(`/works/${project.route}?category=${activeCategory}`);
-    } else {
-      // fallback: use slugified English title
-      const fallbackRoute = projectTitle.toLowerCase().replace(/\s+/g, '-');
-      router.push(`/works/${fallbackRoute}?category=${activeCategory}`);
+
+  // Inner detail pages removed — works are display-only
+
+  const [allProjects, setAllProjects] = useState<WorkProject[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    async function fetchWorks() {
+      try {
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+        const res = await fetch(`${apiBaseUrl}/api/works`);
+        if (!res.ok) {
+          throw new Error(`Failed to fetch works (HTTP ${res.status})`);
+        }
+        const json = await res.json();
+
+        if (json.success) {
+          const mapped: WorkProject[] = json.data.map(
+            (w: {
+              _id: string;
+              title: string;
+              titleAr?: string;
+              description: string;
+              descriptionAr?: string;
+              image: string;
+              category: string;
+              route: string;
+            }) => ({
+              id: w._id,
+              title: w.title,
+              titleAr: w.titleAr,
+              description: w.description,
+              descriptionAr: w.descriptionAr,
+              image: w.image,
+              category: w.category,
+              route: w.route,
+            })
+          );
+
+          setAllProjects(mapped);
+        } else {
+          throw new Error(json.error || "Failed to load projects");
+        }
+
+      } catch (err: unknown) {
+        console.error("Error fetching works:", err);
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "An error occurred while fetching projects"
+        );
+      } finally {
+        setIsLoading(false);
+      }
     }
-  };
-
-  // Sample project data for all categories
-  const allProjects: WorkProject[] = worksData;
+    fetchWorks();
+  }, []);
 
   // Filter projects by active category
   const filteredProjects = activeCategory === 'all'
     ? allProjects
     : allProjects.filter((project) => project.category === activeCategory)
-  
+
   // Pagination logic
   const totalPages = Math.ceil(filteredProjects.length / itemsPerPage)
   const paginatedProjects = filteredProjects.slice(
@@ -157,7 +188,7 @@ export default function WorkMain() {
   }
 
   return (
-  <main ref={sectionRef} className={`container mx-auto px-4 py-10 md:py-20 w-full h-auto md:px-16 lg:px-32 font-poppins work-content ${language === 'ar' ? 'text-right' : ''}`}>
+    <main ref={sectionRef} className={`container mx-auto px-4 py-10 md:py-20 w-full h-auto md:px-16 lg:px-32 font-poppins work-content ${language === 'ar' ? 'text-right' : ''}`}>
       {/* Navigation - Responsive with horizontal scrolling on mobile */}
       <nav className="w-full mb-6 md:mb-12">
         <div className="flex flex-wrap  justify-center gap-3 md:gap-3">
@@ -165,9 +196,8 @@ export default function WorkMain() {
             <button
               key={category.id}
               onClick={() => handleCategoryChange(category.id as Category)}
-              className={`px-3 md:px-7 py-2 md:py-3 cursor-pointer rounded-[8px] text-[12px] md:text-sm whitespace-nowrap border border-gray-300 transition-colors ${
-                activeCategory === category.id ? "bg-[#000539] text-white" : "text-[#000539] hover:bg-gray-100"
-              }`}
+              className={`px-3 md:px-7 py-2 md:py-3 cursor-pointer rounded-[8px] text-[12px] md:text-sm whitespace-nowrap border border-gray-300 transition-colors ${activeCategory === category.id ? "bg-[#000539] text-white" : "text-[#000539] hover:bg-gray-100"
+                }`}
             >
               {category.label}
             </button>
@@ -185,58 +215,47 @@ export default function WorkMain() {
         </p>
       </div>
 
-      {/* Projects Grid - Strict 3x3 layout */}
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        {paginatedProjects.map((project) => (
-            <div
-              key={project.id} 
-              className="project-card sm:mb-4 bg-white border border-gray-100 cursor-pointer rounded-[8px] shadow-sm transition-shadow hover:shadow-lg p-3 md:p-4"
-              onClick={() => handleProjectClick(project.title, project.category)}
+      {/* Projects Grid - 4 per row mobile, 6 per row desktop */}
+      <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 md:gap-3">
+        {isLoading ? (
+          Array.from({ length: 6 }).map((_, i) => (
+            <div key={`skeleton-${i}`} className="bg-gray-200 rounded-[6px] animate-pulse h-[80px] md:h-[110px] w-full"></div>
+          ))
+        ) : error ? (
+          <div className="col-span-full py-10 text-center">
+            <p className="text-red-500 font-medium">{error}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-4 px-6 py-2 bg-[#000539] text-white rounded-lg hover:bg-[#000539]/90 text-sm font-medium transition-colors"
             >
-              <div 
-                className="mb-3 md:mb-4 overflow-hidden relative rounded-[8px]"
-                onMouseMove={handleMouseMove}
-                onMouseEnter={() => setHoveredProjectId(project.id)}
-                onMouseLeave={() => setHoveredProjectId(null)}
-              >
-                <Image
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  width={400}
-                  height={250}
-                  className="w-full h-[200px] md:h-[250px] hover:scale-105 transition-transform duration-300 object-cover rounded-[8px]"
-                  loading="lazy"
-                  quality={60}
-                />
-                {hoveredProjectId === project.id && (
-                  <div 
-                    className="absolute pointer-events-none transition-transform duration-100 ease-out"
-                    style={{
-                      left: mousePosition.x,
-                      top: mousePosition.y,
-                      transform: 'translate(-50%, -50%)'
-                    }}
-                  >
-                    <div className="flex items-center justify-center w-[50px] md:w-[60px] h-[50px] md:h-[60px] gap-2 px-2 md:px-3 py-1 md:py-1.5 rounded-full backdrop-blur-md bg-white/80 border border-gray-200 shadow">
-                      <span className={`text-black text-xs md:text-sm font-light`}>View</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="px-1 md:px-2 pb-2 md:pb-3">
-                <h3 className={`text-base md:text-lg lg:text-[24px] font-medium mb-1`}>
-                  {language === 'ar' && project.titleAr ? project.titleAr : project.title}
-                </h3>
-                <p className={`text-xs md:text-sm text-gray-600`}>
-                  {language === 'ar' && project.descriptionAr ? project.descriptionAr : project.description}
-                </p>
-              </div>
+              Retry Loading
+            </button>
+          </div>
+        ) : paginatedProjects.length === 0 ? (
+          <div className="col-span-full py-16 text-center text-gray-500 font-light">
+            No projects found in this category.
+          </div>
+        ) : (
+          paginatedProjects.map((project) => (
+            <div
+              key={project.id}
+              className="project-card overflow-hidden rounded-[6px] border border-gray-100 shadow-sm transition-shadow hover:shadow-md"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.image || "/placeholder.svg"}
+                alt={project.title}
+                className="w-full h-[80px] md:h-[110px] lg:h-[130px] object-cover transition-transform duration-300 hover:scale-105"
+                loading="lazy"
+                onError={(e) => { (e.target as HTMLImageElement).src = "/placeholder.svg"; }}
+              />
             </div>
-  ))}
+          ))
+        )}
       </div>
 
-  {/* Pagination Controls */}
-  {totalPages > 1 && (
+      {/* Pagination Controls */}
+      {totalPages > 1 && (
         <div className="flex justify-center items-center mt-8">
           <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-white ">
             <button
@@ -244,18 +263,17 @@ export default function WorkMain() {
               disabled={currentPage === 1}
               className={`flex items-center gap-1 px-2 py-1 text-sm rounded transition-colors ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-[#120E43] hover:bg-[#000000]'}`}
             >
-              <span className="text-lg">&#60;</span>  
+              <span className="text-lg">&#60;</span>
             </button>
             {getPaginationRange(currentPage, totalPages).map((page, idx) =>
               typeof page === 'number' ? (
                 <button
                   key={page}
                   onClick={() => setCurrentPage(page)}
-                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-base font-medium transition-colors ${
-                    currentPage === page
-                      ? 'bg-[#000000] text-white shadow'
-                      : 'bg-indigo-50 text-[#120E43] hover:bg-indigo-100'
-                  }`}
+                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-base font-medium transition-colors ${currentPage === page
+                    ? 'bg-[#000000] text-white shadow'
+                    : 'bg-indigo-50 text-[#120E43] hover:bg-indigo-100'
+                    }`}
                   style={{ minWidth: 32 }}
                 >
                   {page}
