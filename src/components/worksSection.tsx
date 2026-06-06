@@ -109,7 +109,7 @@ export default function Works() {
       {
         id: 8,
         type: "image",
-         src: "/images/works/digital-marketing (1).jpg",
+        src: "/images/works/digital-marketing (1).jpg",
         alt: "Digital Marketing",
         title: { en: "Digital Marketing Campaigns", ar: "حملات التسويق الرقمي" },
         category: { en: "Marketing", ar: "تسويق" },
@@ -224,7 +224,7 @@ export default function Works() {
       <div className="container mx-auto z-10 h-full flex flex-col relative">
         {/* Header Section */}
         <div className="px-6 md:px-12 lg:px-24 flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
-          <div className="text-left w-full md:w-auto" style={{marginLeft: '-2rem', marginTop: '-2rem'}}>
+          <div className="text-left w-full md:w-auto" style={{ marginLeft: '-2rem', marginTop: '-2rem' }}>
             <h2 className="text-[#5a189a] font-bold tracking-widest text-sm uppercase mb-2 text-left">
               {t("works.subtitle") || "PORTFOLIO"}
             </h2>
@@ -274,7 +274,7 @@ export default function Works() {
           {/* Manual Scroll Buttons */}
           <button
             className="absolute left-2 top-1/2 z-20 -translate-y-1/2 bg-[#222] text-white rounded-full p-2 shadow-lg hover:bg-[#5a189a] transition"
-            style={{outline: 'none'}}
+            style={{ outline: 'none' }}
             onClick={() => {
               if (autoScrollRef.current) {
                 clearInterval(autoScrollRef.current);
@@ -312,7 +312,7 @@ export default function Works() {
           </button>
           <button
             className="absolute right-2 top-1/2 z-20 -translate-y-1/2 bg-[#222] text-white rounded-full p-2 shadow-lg hover:bg-[#5a189a] transition"
-            style={{outline: 'none'}}
+            style={{ outline: 'none' }}
             onClick={() => {
               if (autoScrollRef.current) {
                 clearInterval(autoScrollRef.current);
@@ -358,12 +358,12 @@ export default function Works() {
             style={{ touchAction: "pan-y" }}
           >
             {[...projects, ...projects].map((project, idx) => (
-                  <div className="shrink-0 w-[230px] md:w-[280px] lg:w-[340px]" key={`desktop-${project.id}-${idx}`}>
-                    <ProjectCardDesktop
-                      project={project}
-                      language={language}
-                    />
-                  </div>
+              <div className="shrink-0 w-[230px] md:w-[280px] lg:w-[340px]" key={`desktop-${project.id}-${idx}`}>
+                <ProjectCardDesktop
+                  project={project}
+                  language={language}
+                />
+              </div>
             ))}
           </div>
         </div>
