@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
+
 import WorkDetailBanner from "@/components/work-detail/WorkDetailBanner";
 import { ChallengesSection } from "@/components/work-detail/WorkDetailChallenge";
 import WorkDetailFeaturedProjects from "@/components/work-detail/WorkDetailFeaturedProjects";
@@ -79,23 +79,23 @@ export default function WorkDetailsPage() {
         setError(null);
         const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
         const res = await fetch(`${apiBaseUrl}/api/works/${route}`);
-        
+
         if (!res.ok) {
           if (res.status === 404) {
             throw new Error(lang === "ar" ? "المشروع غير موجود" : "Project not found");
           }
           throw new Error(lang === "ar" ? "فشل جلب تفاصيل المشروع" : "Failed to load project details");
         }
-        
+
         const json = await res.json();
         if (json.success && json.data) {
           setProject(json.data);
         } else {
           throw new Error(json.error || (lang === "ar" ? "حدث خطأ غير معروف" : "An unknown error occurred"));
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Error fetching project details:", err);
-        setError(err.message || "An error occurred");
+        setError((err as Error).message || "An error occurred");
       } finally {
         setIsLoading(false);
       }
@@ -177,11 +177,11 @@ export default function WorkDetailsPage() {
   return (
     <div className="h-auto bg-background text-foreground" dir={lang === "ar" ? "rtl" : "ltr"}>
       {/* Banner Component */}
-      <WorkDetailBanner 
-        title={details.banner.title[lang] || details.banner.title.en} 
-        description={details.banner.description[lang] || details.banner.description.en} 
+      <WorkDetailBanner
+        title={details.banner.title[lang] || details.banner.title.en}
+        description={details.banner.description[lang] || details.banner.description.en}
       />
-      
+
       {/* Detail Info Component */}
       <WorkDetailInfo
         clientTitle={details.info.clientTitle[lang] || details.info.clientTitle.en}
@@ -189,21 +189,21 @@ export default function WorkDetailsPage() {
         requirementTitle={details.info.requirementTitle[lang] || details.info.requirementTitle.en}
         requirementDescription={details.info.requirementDescription[lang] || details.info.requirementDescription.en}
       />
-      
+
       {/* Challenges Component */}
       {details.challenges && details.challenges.length > 0 && (
         <ChallengesSection
-          challenges={details.challenges.map((c) => ({ 
-            title: c.title[lang] || c.title.en, 
-            description: c.description[lang] || c.description.en 
+          challenges={details.challenges.map((c) => ({
+            title: c.title[lang] || c.title.en,
+            description: c.description[lang] || c.description.en
           }))}
           description={details.challengesDescription[lang] || details.challengesDescription.en}
         />
       )}
-      
+
       {/* Gallery Component */}
       <WorkDetailGallery />
-      
+
       {/* Featured Projects Component */}
       {details.featuredProjects && details.featuredProjects.length > 0 && (
         <WorkDetailFeaturedProjects

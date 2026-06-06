@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Briefcase,
+
   LayoutDashboard,
   FolderOpen,
   Plus,
@@ -11,13 +11,12 @@ import {
   RefreshCw,
   Edit2,
   Trash2,
-  Globe,
+
   Upload,
-  User,
-  PlusCircle,
+
   X,
   FileText,
-  Eye,
+
   CheckCircle2,
   AlertCircle,
   ChevronRight,
@@ -72,13 +71,13 @@ export default function AdminDashboard() {
   const [token, setToken] = useState<string | null>(null);
   const [adminName, setAdminName] = useState("Admin");
   const [activeTab, setActiveTab] = useState<"overview" | "works" | "add">("overview");
-  
+
   // Works States
   const [works, setWorks] = useState<Work[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({ total: 0, website: 0, app: 0, branding: 0, social: 0 });
   const [categoryFilter, setCategoryFilter] = useState("all");
-  
+
   // Form States
   const [editingWorkRoute, setEditingWorkRoute] = useState<string | null>(null);
   const [formError, setFormError] = useState("");
@@ -169,7 +168,7 @@ export default function AdminDashboard() {
       if (data.success) {
         const list = data.data || [];
         setWorks(list);
-        
+
         // Calculate Stats
         const statsObj = {
           total: list.length,
@@ -182,7 +181,7 @@ export default function AdminDashboard() {
       } else {
         addToast("Failed to load portfolio works", "error");
       }
-    } catch (err) {
+    } catch {
       addToast("Failed to connect to backend API", "error");
     } finally {
       setLoading(false);
@@ -219,7 +218,7 @@ export default function AdminDashboard() {
       } else {
         addToast(data.error || "Translation failed", "error");
       }
-    } catch (err) {
+    } catch {
       addToast("Failed to translate: API unreachable", "error");
     } finally {
       setTranslatingField(null);
@@ -311,7 +310,7 @@ export default function AdminDashboard() {
       if (data.success) {
         addToast(isEdit ? "Work updated successfully!" : "Work added successfully!", "success");
         setFormSuccess(isEdit ? "Project updated successfully!" : "Project added successfully!");
-        
+
         // Reset and redirect
         resetForm();
         setActiveTab("works");
@@ -319,7 +318,7 @@ export default function AdminDashboard() {
       } else {
         setFormError(data.error || "Failed to save portfolio work.");
       }
-    } catch (err) {
+    } catch {
       setFormError("API connection error. Make sure your server is running.");
     } finally {
       setSaving(false);
@@ -349,7 +348,7 @@ export default function AdminDashboard() {
     setReqDescAr(w.details?.info?.requirementDescription?.ar || "");
 
     setChallenges(w.details?.challenges || []);
-    
+
     setActiveTab("add");
   };
 
@@ -371,7 +370,7 @@ export default function AdminDashboard() {
       } else {
         addToast(data.error || "Failed to delete work", "error");
       }
-    } catch (err) {
+    } catch {
       addToast("Failed to delete: API error", "error");
     } finally {
       setDeleting(false);
@@ -447,13 +446,12 @@ export default function AdminDashboard() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center gap-3 py-3 px-5 rounded-2xl border backdrop-blur-xl shadow-2xl transition-all duration-300 animate-slide-in ${
-              toast.type === "success"
-                ? "bg-emerald-950/20 border-emerald-500/20 text-emerald-400"
-                : toast.type === "error"
+            className={`pointer-events-auto flex items-center gap-3 py-3 px-5 rounded-2xl border backdrop-blur-xl shadow-2xl transition-all duration-300 animate-slide-in ${toast.type === "success"
+              ? "bg-emerald-950/20 border-emerald-500/20 text-emerald-400"
+              : toast.type === "error"
                 ? "bg-red-950/20 border-red-500/20 text-red-400"
                 : "bg-slate-900/80 border-white/5 text-slate-300"
-            }`}
+              }`}
           >
             {toast.type === "success" ? (
               <CheckCircle2 size={16} />
@@ -487,33 +485,30 @@ export default function AdminDashboard() {
           </span>
           <button
             onClick={() => { setActiveTab("overview"); resetForm(); }}
-            className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-              activeTab === "overview"
-                ? "bg-purple-950/30 border border-purple-500/20 text-purple-400 font-bold"
-                : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200 border border-transparent"
-            }`}
+            className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${activeTab === "overview"
+              ? "bg-purple-950/30 border border-purple-500/20 text-purple-400 font-bold"
+              : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200 border border-transparent"
+              }`}
           >
             <LayoutDashboard size={15} />
             Overview
           </button>
           <button
             onClick={() => { setActiveTab("works"); resetForm(); }}
-            className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-              activeTab === "works"
-                ? "bg-purple-950/30 border border-purple-500/20 text-purple-400 font-bold"
-                : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200 border border-transparent"
-            }`}
+            className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${activeTab === "works"
+              ? "bg-purple-950/30 border border-purple-500/20 text-purple-400 font-bold"
+              : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200 border border-transparent"
+              }`}
           >
             <FolderOpen size={15} />
             Manage Works
           </button>
           <button
             onClick={() => { setActiveTab("add"); resetForm(); }}
-            className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-              activeTab === "add"
-                ? "bg-purple-950/30 border border-purple-500/20 text-purple-400 font-bold"
-                : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200 border border-transparent"
-            }`}
+            className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${activeTab === "add"
+              ? "bg-purple-950/30 border border-purple-500/20 text-purple-400 font-bold"
+              : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200 border border-transparent"
+              }`}
           >
             <Plus size={15} />
             {editingWorkRoute ? "Edit Work" : "Add New Work"}
@@ -543,7 +538,7 @@ export default function AdminDashboard() {
 
       {/* ─── Main Content Wrapper ─── */}
       <main className="flex-1 flex flex-col overflow-y-auto min-h-screen relative z-10">
-        
+
         {/* Topbar */}
         <header className="py-5 px-8 bg-[#07070a]/40 border-b border-white/[0.05] backdrop-blur-md flex items-center justify-between sticky top-0 z-30">
           <div>
@@ -569,11 +564,11 @@ export default function AdminDashboard() {
 
         {/* Page Inner Content Container */}
         <div className="p-8 flex-1 max-w-6xl w-full mx-auto">
-          
+
           {/* ───────────────── Tab 1: Overview ───────────────── */}
           {activeTab === "overview" && (
             <div className="flex flex-col gap-8 animate-fade-in">
-              
+
               {/* Premium Stat cards */}
               <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                 {[
@@ -583,7 +578,7 @@ export default function AdminDashboard() {
                   { label: "Branding", val: stats.branding, color: "from-amber-800 to-amber-600" },
                   { label: "Social Media", val: stats.social, color: "from-rose-800 to-rose-600" }
                 ].map((s, idx) => (
-                  <div 
+                  <div
                     key={idx}
                     className="relative overflow-hidden backdrop-blur-xl bg-white/[0.02] border border-white/[0.05] rounded-2xl p-5 flex flex-col gap-2"
                   >
@@ -669,12 +664,11 @@ export default function AdminDashboard() {
                               {w.titleAr && <span className="text-[10px] text-slate-500 block" dir="rtl">{w.titleAr}</span>}
                             </td>
                             <td className="py-4 px-5">
-                              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase ${
-                                w.category === "website" ? "bg-blue-500/10 text-blue-400" :
+                              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase ${w.category === "website" ? "bg-blue-500/10 text-blue-400" :
                                 w.category === "app" ? "bg-emerald-500/10 text-emerald-400" :
-                                w.category === "branding" ? "bg-amber-500/10 text-amber-400" :
-                                "bg-rose-500/10 text-rose-400"
-                              }`}>
+                                  w.category === "branding" ? "bg-amber-500/10 text-amber-400" :
+                                    "bg-rose-500/10 text-rose-400"
+                                }`}>
                                 {w.category}
                               </span>
                             </td>
@@ -712,18 +706,17 @@ export default function AdminDashboard() {
                 <span className="text-xs font-semibold text-slate-400">
                   {filteredWorks.length} project{filteredWorks.length !== 1 && "s"} found
                 </span>
-                
+
                 {/* Category filters */}
                 <div className="flex flex-wrap gap-2">
                   {["all", "website", "app", "branding", "social"].map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setCategoryFilter(cat)}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all duration-200 cursor-pointer ${
-                        categoryFilter === cat
-                          ? "bg-purple-950/40 border-purple-500/30 text-purple-400 shadow-md"
-                          : "bg-white/[0.02] border-white/5 text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]"
-                      }`}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all duration-200 cursor-pointer ${categoryFilter === cat
+                        ? "bg-purple-950/40 border-purple-500/30 text-purple-400 shadow-md"
+                        : "bg-white/[0.02] border-white/5 text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]"
+                        }`}
                     >
                       {cat}
                     </button>
@@ -777,12 +770,11 @@ export default function AdminDashboard() {
                             {w.titleAr && <span className="text-[10px] text-slate-500 block" dir="rtl">{w.titleAr}</span>}
                           </td>
                           <td className="py-4 px-5">
-                            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase ${
-                              w.category === "website" ? "bg-blue-500/10 text-blue-400" :
+                            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase ${w.category === "website" ? "bg-blue-500/10 text-blue-400" :
                               w.category === "app" ? "bg-emerald-500/10 text-emerald-400" :
-                              w.category === "branding" ? "bg-amber-500/10 text-amber-400" :
-                              "bg-rose-500/10 text-rose-400"
-                            }`}>
+                                w.category === "branding" ? "bg-amber-500/10 text-amber-400" :
+                                  "bg-rose-500/10 text-rose-400"
+                              }`}>
                               {w.category}
                             </span>
                           </td>
@@ -815,7 +807,7 @@ export default function AdminDashboard() {
           {/* ───────────────── Tab 3: Add / Edit Work ───────────────── */}
           {activeTab === "add" && (
             <div className="flex flex-col gap-6 animate-fade-in">
-              
+
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-400">
                   {editingWorkRoute ? "Make dynamic modifications to this existing project." : "Setup a completely new project layout dynamically."}
@@ -843,7 +835,7 @@ export default function AdminDashboard() {
               )}
 
               <form onSubmit={handleSubmitWork} className="flex flex-col gap-8">
-                
+
                 {/* ── Section A: Basic Info ── */}
                 <div className="backdrop-blur-xl bg-white/[0.02] border border-white/[0.05] rounded-3xl p-7 flex flex-col gap-6">
                   <span className="text-xs font-bold text-purple-400 tracking-wider uppercase border-b border-white/[0.05] pb-3 block">
@@ -851,7 +843,7 @@ export default function AdminDashboard() {
                   </span>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
+
                     {/* Title (EN) */}
                     <div className="flex flex-col gap-2">
                       <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
@@ -977,11 +969,11 @@ export default function AdminDashboard() {
                       <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                         Project Primary Image * (Choose Photo or enter URL)
                       </label>
-                      
+
                       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                        
+
                         {/* Drag and Drop Upload Widget */}
-                        <div 
+                        <div
                           onClick={() => fileInputRef.current?.click()}
                           className="lg:col-span-2 border-2 border-dashed border-white/10 hover:border-purple-500/50 bg-white/[0.01] hover:bg-purple-950/5 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-200"
                         >
@@ -1054,7 +1046,7 @@ export default function AdminDashboard() {
                   </span>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
+
                     {/* Banner Title (EN) */}
                     <div className="flex flex-col gap-2">
                       <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
@@ -1145,7 +1137,7 @@ export default function AdminDashboard() {
                   </span>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
+
                     {/* Client (EN) */}
                     <div className="flex flex-col gap-2">
                       <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
@@ -1263,7 +1255,7 @@ export default function AdminDashboard() {
                           >
                             ×
                           </button>
-                          
+
                           <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider">
                             Roadblock Card #{idx + 1}
                           </span>

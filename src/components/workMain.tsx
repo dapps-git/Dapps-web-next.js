@@ -32,7 +32,7 @@ export default function WorkMain() {
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     const categoryParam = searchParams.get('category') as Category;
-    
+
     // Check URL parameters first
     if (categoryParam) {
       setActiveCategory(categoryParam);
@@ -98,24 +98,43 @@ export default function WorkMain() {
           throw new Error(`Failed to fetch works (HTTP ${res.status})`);
         }
         const json = await res.json();
+
         if (json.success) {
-          const mapped: WorkProject[] = json.data.map((w: any) => ({
-            id: w._id || Math.random(),
-            title: w.title,
-            titleAr: w.titleAr,
-            description: w.description,
-            descriptionAr: w.descriptionAr,
-            image: w.image,
-            category: w.category,
-            route: w.route
-          }));
+          const mapped: WorkProject[] = json.data.map(
+            (w: {
+              _id: string;
+              title: string;
+              titleAr?: string;
+              description: string;
+              descriptionAr?: string;
+              image: string;
+              category: string;
+              route: string;
+            }) => ({
+              id: w._id,
+              title: w.title,
+              titleAr: w.titleAr,
+              description: w.description,
+              descriptionAr: w.descriptionAr,
+              image: w.image,
+              category: w.category,
+              route: w.route,
+            })
+          );
+
           setAllProjects(mapped);
         } else {
           throw new Error(json.error || "Failed to load projects");
         }
-      } catch (err: any) {
+
+      } catch (err: unknown) {
         console.error("Error fetching works:", err);
-        setError(err.message || "An error occurred while fetching projects");
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "An error occurred while fetching projects"
+        );
       } finally {
         setIsLoading(false);
       }
@@ -127,7 +146,7 @@ export default function WorkMain() {
   const filteredProjects = activeCategory === 'all'
     ? allProjects
     : allProjects.filter((project) => project.category === activeCategory)
-  
+
   // Pagination logic
   const totalPages = Math.ceil(filteredProjects.length / itemsPerPage)
   const paginatedProjects = filteredProjects.slice(
@@ -169,7 +188,7 @@ export default function WorkMain() {
   }
 
   return (
-  <main ref={sectionRef} className={`container mx-auto px-4 py-10 md:py-20 w-full h-auto md:px-16 lg:px-32 font-poppins work-content ${language === 'ar' ? 'text-right' : ''}`}>
+    <main ref={sectionRef} className={`container mx-auto px-4 py-10 md:py-20 w-full h-auto md:px-16 lg:px-32 font-poppins work-content ${language === 'ar' ? 'text-right' : ''}`}>
       {/* Navigation - Responsive with horizontal scrolling on mobile */}
       <nav className="w-full mb-6 md:mb-12">
         <div className="flex flex-wrap  justify-center gap-3 md:gap-3">
@@ -177,9 +196,8 @@ export default function WorkMain() {
             <button
               key={category.id}
               onClick={() => handleCategoryChange(category.id as Category)}
-              className={`px-3 md:px-7 py-2 md:py-3 cursor-pointer rounded-[8px] text-[12px] md:text-sm whitespace-nowrap border border-gray-300 transition-colors ${
-                activeCategory === category.id ? "bg-[#000539] text-white" : "text-[#000539] hover:bg-gray-100"
-              }`}
+              className={`px-3 md:px-7 py-2 md:py-3 cursor-pointer rounded-[8px] text-[12px] md:text-sm whitespace-nowrap border border-gray-300 transition-colors ${activeCategory === category.id ? "bg-[#000539] text-white" : "text-[#000539] hover:bg-gray-100"
+                }`}
             >
               {category.label}
             </button>
@@ -198,7 +216,7 @@ export default function WorkMain() {
       </div>
 
       {/* Projects Grid - 4 per row mobile, 6 per row desktop */}
-  <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 md:gap-3">
+      <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 md:gap-3">
         {isLoading ? (
           Array.from({ length: 6 }).map((_, i) => (
             <div key={`skeleton-${i}`} className="bg-gray-200 rounded-[6px] animate-pulse h-[80px] md:h-[110px] w-full"></div>
@@ -206,8 +224,8 @@ export default function WorkMain() {
         ) : error ? (
           <div className="col-span-full py-10 text-center">
             <p className="text-red-500 font-medium">{error}</p>
-            <button 
-              onClick={() => window.location.reload()} 
+            <button
+              onClick={() => window.location.reload()}
               className="mt-4 px-6 py-2 bg-[#000539] text-white rounded-lg hover:bg-[#000539]/90 text-sm font-medium transition-colors"
             >
               Retry Loading
@@ -236,8 +254,8 @@ export default function WorkMain() {
         )}
       </div>
 
-  {/* Pagination Controls */}
-  {totalPages > 1 && (
+      {/* Pagination Controls */}
+      {totalPages > 1 && (
         <div className="flex justify-center items-center mt-8">
           <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-white ">
             <button
@@ -245,18 +263,17 @@ export default function WorkMain() {
               disabled={currentPage === 1}
               className={`flex items-center gap-1 px-2 py-1 text-sm rounded transition-colors ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-[#120E43] hover:bg-[#000000]'}`}
             >
-              <span className="text-lg">&#60;</span>  
+              <span className="text-lg">&#60;</span>
             </button>
             {getPaginationRange(currentPage, totalPages).map((page, idx) =>
               typeof page === 'number' ? (
                 <button
                   key={page}
                   onClick={() => setCurrentPage(page)}
-                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-base font-medium transition-colors ${
-                    currentPage === page
-                      ? 'bg-[#000000] text-white shadow'
-                      : 'bg-indigo-50 text-[#120E43] hover:bg-indigo-100'
-                  }`}
+                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-base font-medium transition-colors ${currentPage === page
+                    ? 'bg-[#000000] text-white shadow'
+                    : 'bg-indigo-50 text-[#120E43] hover:bg-indigo-100'
+                    }`}
                   style={{ minWidth: 32 }}
                 >
                   {page}

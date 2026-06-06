@@ -56,7 +56,7 @@ export default function AdminLogin() {
       } else {
         setError(data.error || "Invalid email or password. Please try again.");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to connect to the backend server. Make sure it is running.");
     } finally {
       setLoading(false);
