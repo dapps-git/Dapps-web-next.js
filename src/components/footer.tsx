@@ -200,6 +200,18 @@ export default function Footer() {
           <Link href="/terms-of-service" className="hover:underline hover:text-white transition-colors duration-200">{t('footer.termsOfService')}</Link>
         </div>
       </div>
+
+        <p className="mt-2 text-xs opacity-75 text-center">
+          Powered by{" "}
+          <a
+            href="https://www.crevionads.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline hover:opacity-100 transition-opacity"
+          >
+            Crevion Ads
+          </a>
+        </p>
     </footer>
   );
 }
