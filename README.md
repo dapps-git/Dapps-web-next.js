@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Revoq Technologies website
 
-## Getting Started
+Website-development studio site: custom, dynamic, e-commerce, corporate and landing-page websites.
 
-First, run the development server:
+Next.js 15 (App Router, fully static) · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis smooth scroll.
+Bilingual — English at `/…`, Arabic (RTL) at `/ar/…` — each language has its own crawlable URL.
+Fonts: Urbanist (Arial fallback) for English, Readex Pro for Arabic. The header bar is always left-to-right.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # development
+npm run build    # production build (every page is prerendered)
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/lib/site.ts` – company details (name, Instagram, optional email / WhatsApp via env vars, see `.env.example`) and the list of website types (service slugs)
+- `src/lib/content.ts` – **all copy in English and Arabic**, including SEO titles/descriptions, services, process, FAQ and the Work section
+- `src/lib/images.ts` – which photo goes where; photos live in `public/images` (self-hosted, optimized by `next/image`)
+- `src/app/[lang]` – all pages; `next.config.js` rewrites unprefixed English URLs (`/about`) to `/en/about`
+- `src/lib/seo.ts` – canonical + hreflang metadata helpers · `src/components/seo/JsonLd.tsx` – structured data (Organization, WebSite, Service, FAQ, Breadcrumb)
+- `src/components/sections` – page sections · `src/components/views` – page compositions
+- `src/components/motion` – GSAP reveal / split-text primitives · `src/components/layout/SmoothScroll.tsx` – Lenis (loaded when the browser is idle)
+- `src/app/globals.css` – design tokens (colors from the logo), container padding (65px / 45px / 16px)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Before going live
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Set `NEXT_PUBLIC_SITE_URL` to the real domain (canonical URLs, sitemap, social previews).
+- Replace the sample photos in `public/images` and the example projects in the Work section of `content.ts` with real work.
+- Optionally set `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_WHATSAPP` so the contact form and footer show them.
