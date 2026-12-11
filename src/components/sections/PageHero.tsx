@@ -30,7 +30,7 @@ export default function PageHero({ eyebrow, title, accent, text, children, top }
           delay={0.1}
           text={title}
           accent={accent}
-          className="display mt-8 max-w-[18ch] text-[clamp(2.7rem,8.4vw,8.4rem)] md:mt-12"
+          className="display mt-8 max-w-[18ch] text-[clamp(2.7rem,min(8.4vw,15svh),8.4rem)] md:mt-12"
         />
         {(text || children) && (
           <div className="mt-8 grid gap-8 md:mt-12 lg:grid-cols-12">

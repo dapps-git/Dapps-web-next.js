@@ -86,6 +86,28 @@ export default function ContactView() {
                 </li>
               ))}
             </ul>
+
+            <h2 className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-muted">
+              {c.reach.officesTitle}
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {c.reach.offices.map((o) => (
+                <li key={o.city} className="rounded-[1.5rem] border border-line bg-white p-5 md:p-6">
+                  <p className="text-lg font-bold tracking-tight">{o.city}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{o.address}</p>
+                  {o.phones.map((p) => (
+                    <a
+                      key={p}
+                      href={`tel:${p.replace(/\s/g, "")}`}
+                      dir="ltr"
+                      className="block w-fit py-0.5 text-sm font-semibold transition-colors hover:text-brand"
+                    >
+                      {p}
+                    </a>
+                  ))}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>

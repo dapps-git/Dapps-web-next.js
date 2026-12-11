@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { gsap, useGSAP, MOTION_OK, NO_MOTION } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK, NO_MOTION } from "@/lib/gsap";
 
 type RevealProps = {
   children: ReactNode;
@@ -35,6 +35,29 @@ export default function Reveal({
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_OK, () => {
+        if (stagger) {
+          // Each child is revealed as it reaches the viewport, so tall lists (e.g. service rows)
+          // animate while they are actually visible. Children entering together are staggered.
+          gsap.set(targets, { opacity: 0, y });
+          ScrollTrigger.batch(targets as Element[], {
+            start: "top 92%",
+            once: true,
+            interval: 0.12,
+            batchMax: 6,
+            onEnter: (batch) =>
+              gsap.to(batch, {
+                opacity: 1,
+                y: 0,
+                duration: 0.95,
+                delay,
+                stagger,
+                ease: "power3.out",
+                clearProps: "transform",
+                overwrite: "auto",
+              }),
+          });
+          return;
+        }
         gsap.fromTo(
           targets,
           { opacity: 0, y },
@@ -43,7 +66,6 @@ export default function Reveal({
             y: 0,
             duration: 0.95,
             delay,
-            stagger: stagger ?? 0,
             ease: "power3.out",
             clearProps: "transform",
             scrollTrigger: { trigger: el, start: "top 90%", once: true },

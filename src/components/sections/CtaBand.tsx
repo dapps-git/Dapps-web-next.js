@@ -25,6 +25,10 @@ export default function CtaBand({ title, accent, text, button }: CtaBandProps) {
           className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_85%_0%,rgba(104,22,191,0.75),transparent_70%),radial-gradient(50%_70%_at_0%_100%,rgba(60,13,127,0.8),transparent_70%)]"
           aria-hidden
         />
+        <div
+          className="orb orb-a -top-1/3 start-1/4 -z-10 size-[28rem] opacity-70 md:size-[40rem]"
+          aria-hidden
+        />
         <Image
           src="/brand/mark.png"
           alt=""
@@ -41,7 +45,7 @@ export default function CtaBand({ title, accent, text, button }: CtaBandProps) {
           <SplitHeading
             text={title ?? c.cta.title}
             accent={accent === undefined ? c.cta.accent : accent}
-            className="display mt-5 max-w-4xl text-[2.4rem] sm:text-5xl lg:text-[6rem]"
+            className="display h-cta mt-5 max-w-4xl"
           />
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{text ?? c.cta.text}</p>

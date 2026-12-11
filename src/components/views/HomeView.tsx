@@ -2,11 +2,13 @@
 
 import Hero from "@/components/sections/Hero";
 import Intro from "@/components/sections/Intro";
-import Work from "@/components/sections/Work";
+import ServiceStack from "@/components/sections/ServiceStack";
 import ImageBand from "@/components/sections/ImageBand";
-import ServicesList from "@/components/sections/ServicesList";
+import Work from "@/components/sections/Work";
 import Why from "@/components/sections/Why";
+import SeoSection from "@/components/sections/SeoSection";
 import Process from "@/components/sections/Process";
+import Reach from "@/components/sections/Reach";
 import Faq from "@/components/sections/Faq";
 import CtaBand from "@/components/sections/CtaBand";
 
@@ -15,12 +17,14 @@ export default function HomeView() {
     <>
       <Hero />
       <Intro />
-      <Work />
+      <ServiceStack index="02" />
       <ImageBand />
-      <ServicesList />
-      <Why />
-      <Process />
-      <Faq />
+      <Work index="03" />
+      <Why index="04" />
+      <SeoSection index="05" />
+      <Process index="06" />
+      <Reach index="07" />
+      <Faq index="08" />
       <CtaBand />
     </>
   );

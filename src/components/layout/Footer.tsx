@@ -108,6 +108,28 @@ export default function Footer() {
           </div>
         </Reveal>
 
+        <div className="mt-14 border-t border-white/12 pt-10">
+          <h2 className={colTitle}>{c.footer.offices}</h2>
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {c.reach.offices.map((o) => (
+              <li key={o.city} className="text-white/85">
+                <p className="font-semibold text-white">{o.city}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/65">{o.address}</p>
+                {o.phones.map((p) => (
+                  <a
+                    key={p}
+                    href={`tel:${p.replace(/\s/g, "")}`}
+                    dir="ltr"
+                    className="block w-fit py-0.5 text-sm font-medium transition-colors hover:text-white"
+                  >
+                    {p}
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Giant wordmark, cropped at the bottom like an editorial sign-off */}
         <div
           className="relative mt-16 select-none md:mt-24"

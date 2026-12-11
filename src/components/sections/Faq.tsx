@@ -26,8 +26,8 @@ export default function Faq({ title, eyebrow, items, tinted = false, index = "06
       <div className="shell">
         <SectionLabel index={index} title={eyebrow ?? c.faq.eyebrow} />
         <div className="mt-10 grid gap-10 md:mt-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <SplitHeading text={title ?? c.faq.title} className="display text-[2.4rem] sm:text-[3.6rem] lg:text-[4.6rem]" />
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-5 lg:self-start">
+            <SplitHeading text={title ?? c.faq.title} className="display h-section-sm" />
           </div>
         <Reveal stagger={0.07} className="lg:col-span-7">
           {list.map((item, i) => {

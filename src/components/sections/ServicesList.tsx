@@ -20,11 +20,7 @@ export default function ServicesList({ index = "03" }: { index?: string }) {
 
         <div className="mt-10 grid gap-8 md:mt-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-9">
-            <SplitHeading
-              text={s.title}
-              accent={s.accent}
-              className="display text-[2.4rem] sm:text-[3.6rem] lg:text-[5.4rem]"
-            />
+            <SplitHeading text={s.title} accent={s.accent} className="display h-section" />
           </div>
           <Reveal className="flex items-end lg:col-span-3 lg:justify-end">
             <Link href="/service" className="link-underline">
@@ -41,11 +37,11 @@ export default function ServicesList({ index = "03" }: { index?: string }) {
               href={`/service/${service.slug}`}
               className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-5 border-b border-line py-7 transition-colors duration-500 hover:bg-mist/70 md:grid-cols-12 md:gap-x-6 md:py-10"
             >
-              <span className="text-sm font-bold tabular-nums text-muted md:col-span-1">
+              <span className="text-sm font-bold tabular-nums text-muted transition-colors duration-500 group-hover:text-brand md:col-span-1">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
-              <h3 className="display text-[1.7rem] leading-[1.05] transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 md:col-span-4 md:text-[2.5rem]">
+              <h3 className="display text-[1.7rem] leading-[1.05] transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 md:col-span-4 md:text-[clamp(1.75rem,0.6rem+1.9vw,2.5rem)]">
                 {service.title}
               </h3>
 

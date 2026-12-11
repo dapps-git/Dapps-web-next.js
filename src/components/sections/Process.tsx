@@ -30,7 +30,7 @@ export default function Process({ index = "05" }: { index?: string }) {
           if (i === cards.length - 1) return;
           gsap.to(card.querySelector("[data-process-inner]"), {
             scale: 0.95,
-            opacity: 0.55,
+            filter: "brightness(0.88)",
             ease: "none",
             scrollTrigger: {
               trigger: cards[i + 1],
@@ -53,7 +53,7 @@ export default function Process({ index = "05" }: { index?: string }) {
         <SplitHeading
           text={p.title}
           accent={p.accent}
-          className="display mt-10 max-w-6xl text-[2.4rem] sm:text-[3.6rem] md:mt-14 lg:text-[5.4rem]"
+          className="display h-section mt-10 max-w-6xl md:mt-14"
         />
 
         <div ref={stack} className="mt-12 md:mt-20">
@@ -66,7 +66,7 @@ export default function Process({ index = "05" }: { index?: string }) {
             >
               <div
                 data-process-inner
-                className={`flex flex-col justify-between gap-8 rounded-[1.5rem] p-5 will-change-transform md:gap-10 md:rounded-[2rem] md:p-10 lg:min-h-[30rem] ${surfaces[i % surfaces.length]}`}
+                className={`flex flex-col justify-between gap-8 rounded-[1.5rem] p-5 will-change-transform md:gap-10 md:rounded-[2rem] md:p-10 lg:min-h-[min(30rem,calc(100svh_-_var(--header-h)_-_4.5rem))] ${surfaces[i % surfaces.length]}`}
               >
                 <div className="flex items-center justify-between border-b border-current/25 pb-4 text-[0.75rem] font-bold uppercase tracking-[0.12em]">
                   <span>{step.title}</span>
@@ -77,7 +77,7 @@ export default function Process({ index = "05" }: { index?: string }) {
 
                 <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
                   <div
-                    className="display hidden text-[9rem] leading-[0.8] lg:col-span-3 lg:block xl:text-[12rem]"
+                    className="display hidden text-[clamp(6.5rem,10vw,12rem)] leading-[0.8] lg:col-span-3 lg:block"
                     aria-hidden
                   >
                     {String(i + 1).padStart(2, "0")}

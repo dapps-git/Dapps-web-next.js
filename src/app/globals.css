@@ -85,14 +85,39 @@ body {
   margin-inline-start: 0.2em;
 }
 
+/* Fluid display sizes: scale with the viewport so small laptops (1024–1366px) stay balanced. */
+.h-section {
+  font-size: clamp(2.4rem, 0.9rem + 5.2vw, 5.4rem);
+}
+.h-section-sm {
+  font-size: clamp(2.4rem, 0.9rem + 3.6vw, 4.6rem);
+}
+.h-cta {
+  font-size: clamp(2.4rem, 0.9rem + 5.2vw, 6rem);
+}
+.h-hero {
+  font-size: clamp(2.7rem, 9.4vw, 9.2rem);
+}
+/* On laptops and desktops the hero headline is also capped by viewport height, so the
+   headline, intro text and buttons always fit in the first screen. */
+@media (min-width: 1024px) {
+  .h-hero {
+    font-size: clamp(3.75rem, min(calc((100vw - 130px) / 12.5), 14svh), 11rem);
+  }
+  /* Arabic letterforms are wider and the lines taller, so the headline is set a little smaller. */
+  [dir="rtl"] .h-hero {
+    font-size: clamp(3.5rem, min(calc((100vw - 130px) / 12.5), 14.5svh), 9.5rem);
+  }
+}
+
 /* Numbered label row: (01) ........ TITLE, with a hairline underneath */
 .label-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-line);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -102,12 +127,30 @@ body {
 .label-row > :first-child {
   color: var(--color-muted);
 }
+/* The hairline draws itself in from the start edge (GSAP, see ui/SectionLabel). */
+.label-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+[dir="rtl"] .label-line {
+  transform-origin: right center;
+}
+.js .label-line {
+  transform: scaleX(0);
+}
 
 .text-brand-gradient {
   background-image: linear-gradient(100deg, var(--color-brand) 10%, var(--color-brand-deep) 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Extend the painted area so descenders (g, y, p) aren't cut off the gradient text. */
+  padding-block-end: 0.16em;
+  margin-block-end: -0.16em;
 }
 .on-dark .text-brand-gradient {
   background-image: linear-gradient(100deg, #b98cff 0%, #ffffff 100%);
@@ -234,6 +277,14 @@ body {
   vertical-align: top;
   padding-block: 0.16em 0.32em;
   margin-block: -0.16em -0.32em;
+  /* Tight (negative) tracking shrinks the word box; leave room so the last letter isn't cropped. */
+  padding-inline: 0 0.1em;
+  margin-inline: 0 -0.1em;
+}
+/* Arabic has long descenders and tall marks: give the reveal mask more room so nothing is clipped. */
+[dir="rtl"] .split-mask {
+  padding-block: 0.35em 0.6em;
+  margin-block: -0.35em -0.6em;
 }
 .split-word {
   display: inline-block;
@@ -271,6 +322,56 @@ body {
   }
 }
 
+/* Soft, slowly drifting colour glows behind the hero and call-to-action (decorative). */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.orb-a {
+  background: radial-gradient(closest-side, rgba(104, 22, 191, 0.26), rgba(104, 22, 191, 0));
+  animation: orb-float 18s ease-in-out infinite alternate;
+}
+.orb-b {
+  background: radial-gradient(closest-side, rgba(60, 13, 127, 0.16), rgba(60, 13, 127, 0));
+  animation: orb-float 22s ease-in-out -8s infinite alternate-reverse;
+}
+@keyframes orb-float {
+  to {
+    transform: translate3d(-3rem, 2.5rem, 0) scale(1.1);
+  }
+}
+
+/* The hero accent word has a slow gradient shimmer. */
+.hero-title .text-brand-gradient {
+  background-size: 220% 100%;
+  /* Keeps the word-by-word entrance (.split-now) and adds the shimmer after it. */
+  animation:
+    word-up 0.9s var(--ease-out-expo) both,
+    shimmer 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 70ms), 1.6s;
+}
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Scroll hint arrow nudges down. */
+.nudge {
+  animation: nudge 2.2s var(--ease-out-expo) infinite;
+}
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(5px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -278,6 +379,14 @@ body {
   .js [data-reveal],
   .js [data-reveal-group] > * {
     opacity: 1;
+  }
+  .js .label-line {
+    transform: none;
+  }
+  .orb,
+  .nudge,
+  .hero-title .text-brand-gradient {
+    animation: none;
   }
   .js .split-word {
     visibility: visible;

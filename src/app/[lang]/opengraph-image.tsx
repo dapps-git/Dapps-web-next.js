@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-export const alt = "Revoq Technologies — Revolutionizing Business Through Technology";
+export const alt = "Revoq Technologies — Technology That Works. Digital Growth That Matters.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

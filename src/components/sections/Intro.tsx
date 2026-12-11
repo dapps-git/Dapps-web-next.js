@@ -12,6 +12,7 @@ export default function Intro() {
   const { c } = useLanguage();
   const i = c.intro;
   const statement = useRef<HTMLParagraphElement>(null);
+  const stats = useRef<HTMLDivElement>(null);
   const words = i.statement.split(" ");
 
   // Words light up from soft grey to ink as the paragraph scrolls through.
@@ -41,6 +42,35 @@ export default function Intro() {
     { scope: statement, dependencies: [i.statement] },
   );
 
+  // Numbers count up once when the stats row scrolls into view.
+  useGSAP(
+    () => {
+      const els = stats.current?.querySelectorAll<HTMLElement>("[data-count]");
+      if (!els?.length) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        els.forEach((el) => {
+          const m = /^(\d+)(.*)$/.exec(el.dataset.count ?? "");
+          if (!m) return;
+          const target = Number(m[1]);
+          const counter = { v: 0 };
+          el.textContent = "0" + m[2];
+          gsap.to(counter, {
+            v: target,
+            duration: 1.6,
+            ease: "power2.out",
+            onUpdate: () => {
+              el.textContent = Math.round(counter.v) + m[2];
+            },
+            scrollTrigger: { trigger: stats.current, start: "top 88%", once: true },
+          });
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: stats, dependencies: [i.stats] },
+  );
+
   return (
     <section className="section">
       <div className="shell">
@@ -56,7 +86,7 @@ export default function Intro() {
 
           <p
             ref={statement}
-            className="text-[1.65rem] font-semibold leading-[1.18] tracking-tight sm:text-[2.2rem] md:text-[2.7rem] lg:col-span-9 lg:text-[3.1rem]"
+            className="text-[1.65rem] font-semibold leading-[1.18] tracking-tight sm:text-[2.2rem] md:text-[2.7rem] lg:col-span-9 lg:text-[clamp(2.3rem,0.7rem+2.5vw,3.3rem)]"
           >
             {words.map((w, idx) => (
               <span key={`${i.statement}-${idx}`}>
@@ -67,6 +97,7 @@ export default function Intro() {
           </p>
         </div>
 
+        <div ref={stats}>
         <Reveal
           stagger={0.1}
           className="mt-16 grid grid-cols-2 border-t border-line md:mt-24 lg:grid-cols-4"
@@ -76,13 +107,16 @@ export default function Intro() {
               key={stat.label}
               className="border-s border-line py-8 ps-5 first:!border-s-0 first:!ps-0 md:py-10 md:ps-8 max-lg:nth-[2n+1]:!border-s-0 max-lg:nth-[2n+1]:!ps-0 max-lg:nth-[n+3]:border-t"
             >
-              <div className="display text-[3.6rem] sm:text-[5rem] lg:text-[6.5rem]">{stat.value}</div>
+              <div className="display text-[3.6rem] sm:text-[5rem] lg:text-[clamp(3.6rem,5.4vw,6.5rem)]">
+                <span key={stat.label} data-count={stat.value}>{stat.value}</span>
+              </div>
               <div className="mt-3 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-muted">
                 {stat.label}
               </div>
             </div>
           ))}
         </Reveal>
+        </div>
       </div>
     </section>
   );

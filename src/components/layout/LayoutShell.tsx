@@ -7,6 +7,7 @@ import { getLenis } from "@/lib/lenis";
 import Header from "./Header";
 import Footer from "./Footer";
 import SmoothScroll from "./SmoothScroll";
+import ScrollProgress from "./ScrollProgress";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 
 export default function LayoutShell({ children }: { children: React.ReactNode }) {
@@ -28,6 +29,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
   return (
     <>
       <SmoothScroll />
+      <ScrollProgress />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
